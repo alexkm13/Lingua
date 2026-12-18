@@ -1,23 +1,23 @@
 use std::collections::HashMap;
 use uuid::Uuid;   
 
-enum Language { English, Korean }
-enum BlockKind { Paragraph, Heading, List }
+pub enum Language { English, Korean }
+pub enum BlockKind { Paragraph, Heading, List }
 
-struct Document {
+pub struct Document {
     blocks: HashMap<BlockId, Block>,          
     revisions: HashMap<RevisionId, Revision>, 
     order: Vec<BlockId>,                      
 }
 
-struct Block {
+pub struct Block {
     id: BlockId,
     current_revision: RevisionId,  
     kind: BlockKind,
     deleted_by: Option<String>,    
 }
 
-struct Revision {
+pub struct Revision {
     id: RevisionId,
     block_id: BlockId,            
     contents: String,             
@@ -27,12 +27,12 @@ struct Revision {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-struct BlockId(Uuid);
+pub struct BlockId(Uuid);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-struct RevisionId(Uuid);
+pub struct RevisionId(Uuid);
     
-enum CommitOutcome {
+pub enum CommitOutcome {
     Accepted { revision: RevisionId },
     SavedButBlockDeleted { revision: RevisionId, block: BlockId, deleted_by: String },
 }
