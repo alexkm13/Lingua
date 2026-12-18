@@ -57,4 +57,13 @@ mod tests {
 
         assert!(result.is_err());
     }
+
+    #[test]
+    fn insert_block_at_position_zero_on_empty_doc() {
+        let mut doc = Document::new();
+        let result = doc.insert_block(0, BlockType::Paragraph, "First".to_string(), Language::English, "alex".to_string());
+
+        assert!(result.is_ok());
+        assert_eq!(doc.order.len(), 1);
+    }
 }
