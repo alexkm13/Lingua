@@ -7,28 +7,41 @@ pub enum BlockType { Paragraph, Heading, List }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct BlockId(Uuid);
 
+impl BlockId {
+    pub fn new() -> Self {
+        Self(Uuid::new_v4())
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct RevisionId(Uuid);
 
+impl RevisionId {
+    pub fn new() -> Self {
+        Self(Uuid::new_v4())
+    }
+}
+
 pub struct Block {
-    id: BlockId,
-    revision: RevisionId,
-    type: BlockType,
-    deleted_by: Option<String>,
+    pub id: BlockId,
+    pub curr_revision: RevisionId,
+    pub kind: BlockType,
+    pub deleted_by: Option<String>,
 }
 
 pub struct Revision {
-    id: RevisionId,
-    content: String,
-    language: Language,
-    author: String,
-    parent: Option<RevisionId>,
+    pub id: RevisionId,
+    pub block_id: BlockId,
+    pub content: String,
+    pub language: Language,
+    pub author: String,
+    pub parent: Option<RevisionId>,
 }
 
 pub struct Document {
-    blocks: HashMap<BlockId, Block>,
-    revisions: HashMap<RevisionId, Revision>,
-    order: Vec<BlockId>,
+    pub blocks: HashMap<BlockId, Block>,
+    pub revisions: HashMap<RevisionId, Revision>,
+    pub order: Vec<BlockId>,
 }
 
 pub enum CommitOutcome {
