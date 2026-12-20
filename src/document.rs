@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use crate::types::{Block, BlockId, BlockType, Document, Language, Revision, RevisionId};
+use crate::types::{Block, BlockId, BlockType, Language, Revision, RevisionId};
 
 #[derive(Debug, PartialEq)]
 pub enum InsertError {
@@ -13,7 +13,14 @@ pub enum MoveError {
     DeadBlock { block: BlockId },
 }
 
+pub struct Document {
+    blocks: HashMap<BlockId, Block>,
+    revisions: HashMap<RevisionId, Revision>,
+    order: Vec<BlockId>,
+}
+
 impl Document {
+    
     pub fn new() -> Self {
         Self {
             blocks: HashMap::new(),
@@ -61,10 +68,9 @@ impl Document {
         if !self.blocks.contains_key(&block) { return Err(MoveError::InvalidKey { block }); }
         if self.blocks.get(&block).unwrap().deleted_by != None { return Err(MoveError::DeadBlock{block}); }
 
-        if let Some(i) = self.order.iter().position(|&b| b == block).expect("Every block must be in orders and blocks.") {
-            self.order.remove(i);
-            self.order.insert(position, block);
-        }
+        let i = self.order.iter().position(|&b| b == block).expect("Every block must be in orders and blocks.");
+        self.order.remove(i);
+        self.order.insert(position, block);
 
         Ok(block)
 

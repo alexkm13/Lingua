@@ -38,12 +38,6 @@ pub struct Revision {
     pub parent: Option<RevisionId>,
 }
 
-pub struct Document {
-    blocks: HashMap<BlockId, Block>,
-    revisions: HashMap<RevisionId, Revision>,
-    order: Vec<BlockId>,
-}
-
 pub enum CommitOutcome {
     Accepted { revision: RevisionId },
     AcceptedButDeleted { revision: RevisionId, deleted_by: String },
