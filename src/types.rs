@@ -39,9 +39,9 @@ pub struct Revision {
 }
 
 pub struct Document {
-    pub blocks: HashMap<BlockId, Block>,
-    pub revisions: HashMap<RevisionId, Revision>,
-    pub order: Vec<BlockId>,
+    blocks: HashMap<BlockId, Block>,
+    revisions: HashMap<RevisionId, Revision>,
+    order: Vec<BlockId>,
 }
 
 pub enum CommitOutcome {
